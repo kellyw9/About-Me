@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelly Wong – Pulau Balap Mungil</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6e6;--ink:#5b4033;--br:#7a5a45;--card:#fffaf0;--soft:#8a6b58;--dot:#ecd9bd;--s1:#fff0c4;--s2:#ffe0c4;--s3:#fbcfd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2d2420;--ink:#ffeedd;--card:#3a2e28;--soft:#d9c3b0;--dot:#3d312b}}
+:root[data-theme="dark"]{--bg:#2d2420;--ink:#ffeedd;--card:#3a2e28;--soft:#d9c3b0;--dot:#3d312b}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:radial-gradient(var(--dot) 1.2px,transparent 1.6px) 0 0/22px 22px,var(--bg)}
+main{display:grid;grid-template-columns:minmax(320px,38%) 1fr;height:100%;position:relative}
+#intro{padding:clamp(22px,4.5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.lab{width:fit-content;font:800 12px Nunito;letter-spacing:.14em;background:#ffe08a;color:#5b4033;border:2px solid var(--br);border-radius:99px;padding:6px 14px;transform:rotate(-2deg)}
+.hi{font:600 clamp(20px,2.4vw,28px) 'Baloo 2';margin:0 0 -10px}
+h1{font:800 clamp(52px,7vw,100px)/.95 'Baloo 2';margin:0;color:var(--ink);text-shadow:3px 3px 0 #ffc99a}
+.sticks{display:flex;gap:10px;margin:-4px 0}
+.sticks svg{width:42px;height:42px;animation:wig 3s ease-in-out infinite}.sticks svg:nth-child(2){animation-delay:-1s}.sticks svg:nth-child(3){animation-delay:-2s}
+@keyframes wig{50%{transform:rotate(9deg) translateY(-3px)}}
+#intro p{margin:0;max-width:40ch;line-height:1.65;font-weight:700;color:var(--soft)}
+.cta{width:fit-content;border:3px solid var(--br);background:#ffd36e;color:#5b4033;font:800 17px 'Baloo 2';letter-spacing:.04em;padding:12px 28px;border-radius:20px;box-shadow:0 6px 0 var(--br);cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.cta:hover{transform:translateY(-3px) rotate(-1.5deg);box-shadow:0 9px 0 var(--br)}.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--br)}
+.mail{color:var(--ink);font-weight:800;text-decoration:underline wavy #f4b6c2;text-underline-offset:5px;width:fit-content}
+button:focus-visible{outline:3px solid #7aa9a3;outline-offset:3px;border-radius:8px}
+#stage{position:relative;margin:16px 16px 16px 0;border:3px solid var(--br);border-radius:40px;overflow:hidden;background:linear-gradient(180deg,var(--s1),var(--s2) 55%,var(--s3));box-shadow:8px 8px 0 #e8c9a8}
+#world{position:absolute;inset:0 0 54px;width:100%;height:calc(100% - 54px);display:block}
+.cloud{position:absolute;width:130px;fill:#fffaf0;stroke:#e8c9a8;stroke-width:2;opacity:.95;left:-160px;animation:drift 60s linear infinite}
+.cloud:nth-of-type(2){top:60%;width:90px;animation-duration:85s;animation-delay:-30s}.cloud:nth-of-type(3){top:35%;width:110px;animation-duration:70s;animation-delay:-55s}
+@keyframes drift{to{transform:translateX(calc(100vw + 200px))}}
+#world{animation:flt 6s ease-in-out infinite;will-change:transform}
+@keyframes flt{50%{transform:translateY(-8px)}}
+.cp{cursor:pointer;outline:none}.cp .bld,.cp .sign{transform-box:fill-box;transform-origin:50% 100%}
+.sign{animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(5deg)}}
+.cp,.cp *,.ring{outline:none;-webkit-tap-highlight-color:transparent;user-select:none}
+.bld{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.cp:hover .bld,.cp:focus-visible .bld,.cp.sel .bld{transform:translateY(-5px) scale(1.07)}
+.halo{fill:#fff2a0;stroke:none;opacity:0;transition:opacity .35s}
+.cp:hover .halo,.cp:focus-visible .halo,.cp.sel .halo{opacity:.75}
+.ring{cursor:pointer;transform-box:fill-box;transform-origin:center}.ring.sel{animation:pul 1.6s ease-in-out infinite;fill-opacity:.9}
+@keyframes pul{50%{transform:scale(1.12)}}
+#carIn{animation:bob .9s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-1.6px)}}
+.fxp{transform-box:fill-box;transform-origin:center;pointer-events:none}
+.duck{animation:bob 2s ease-in-out infinite}
+#dest{position:absolute;left:16px;top:16px;background:#fffaf0;border:2.5px solid var(--br);border-radius:99px;padding:7px 16px;font:800 14px 'Baloo 2';color:#5b4033;transform:translateY(-70px);transition:transform .45s cubic-bezier(.3,1.5,.5,1);z-index:3}
+#dest.show{transform:none}
+#tip{position:absolute;z-index:4;pointer-events:none;width:210px;background:#fffaf0;color:#5b4033;border:2.5px solid var(--br);border-radius:18px;padding:10px 14px;box-shadow:4px 4px 0 #e8c9a8;opacity:0;transform:translate(-50%,-92%) scale(.9);transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+#tip.show{opacity:1;transform:translate(-50%,-100%)}
+#tip b{display:flex;gap:8px;align-items:center;font:800 17px 'Baloo 2'}#tip b i{font-style:normal;font-size:12px;min-width:28px;height:24px;border-radius:99px;display:grid;place-items:center;border:2px solid var(--br)}
+#tip p{margin:2px 0 0;font-size:13px;font-weight:700;line-height:1.4}#tip small{display:block;margin-top:5px;font-size:11px;color:#9a7a63;font-weight:800}
+#dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;max-width:calc(100% - 20px);overflow-x:auto;padding:4px}
+#dock button{display:flex;gap:6px;align-items:center;white-space:nowrap;font:800 13px Nunito;color:#5b4033;background:#fffaf0;border:2.5px solid var(--br);border-radius:99px;padding:4px 12px 4px 4px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+#dock button:hover{transform:translateY(-3px)}#dock button.on{background:var(--bc)}
+#dock i{font:800 12px 'Baloo 2';font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--bc);border:2px solid var(--br);display:grid;place-items:center}
+#panel{position:absolute;left:16px;top:16px;bottom:16px;width:min(480px,max(340px,36%));background:var(--card);color:var(--ink);border:3px solid var(--br);border-radius:32px;box-shadow:7px 7px 0 #e8c9a8;overflow:auto;opacity:0;visibility:hidden;transform:translateX(-30px) scale(.97);transform-origin:left center;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .4s,visibility 0s .6s;z-index:6}
+#panel.show{opacity:1;visibility:visible;transform:none;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .4s,visibility 0s}
+#panel header{padding:22px 24px 18px;background:var(--bc);color:#5b4033;border-bottom:3px solid var(--br)}
+#panel h2{font:800 30px 'Baloo 2';margin:0;line-height:1.1}#panel header p{margin:2px 0 0;font-weight:800}
+#close{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:2.5px solid var(--br);background:#fffaf0;color:#5b4033;font:800 20px 'Baloo 2';cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}#close:hover{transform:rotate(90deg) scale(1.1)}
+#body{padding:18px 24px 28px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+#panel.show #body>*{animation:up .6s cubic-bezier(.22,1,.36,1) both}
+#panel.show #body>*:nth-child(2){animation-delay:.07s}#panel.show #body>*:nth-child(3){animation-delay:.14s}#panel.show #body>*:nth-child(4){animation-delay:.21s}#panel.show #body>*:nth-child(n+5){animation-delay:.28s}
+.it{margin:0 0 16px;padding-left:14px;border-left:6px solid var(--bc);border-radius:3px}
+.it h4{margin:0;font:800 18px 'Baloo 2'}.it small{color:var(--soft);font-weight:800}.it p{margin:4px 0 0;line-height:1.55;font-size:15px}
+.big{font:800 56px 'Baloo 2';margin:0;line-height:1;color:var(--ink);text-shadow:3px 3px 0 var(--bc)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.pills span{background:var(--bc);color:#5b4033;border:2px solid var(--br);font-weight:800;font-size:13px;padding:4px 11px;border-radius:99px}
+.gl{font:800 17px 'Baloo 2';margin:10px 0 0}
+@media (max-width:820px){body{overflow:auto}main{display:flex;flex-direction:column;height:auto;min-height:100%}#intro{padding:20px 20px 4px;gap:10px}#intro p,.sticks{display:none}#intro p:first-of-type{display:block}h1{font-size:54px}#stage{margin:8px 12px 16px;height:74vh;min-height:430px}#panel{position:fixed;inset:10px;width:auto;transform:translateY(40px) scale(.97);transform-origin:bottom}#tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+
+/* tanpa bingkai fokus di peta */
+#stage,#world,#world *,#world *:focus,#world *:focus-visible{outline:none!important;-webkit-tap-highlight-color:transparent}
+#stage{user-select:none;-webkit-user-select:none}
+/* pas satu layar */
+html,body{overflow:hidden}
+:root{height:100%}
+body{height:100%}
+main{height:100%;grid-template-rows:minmax(0,1fr);overflow:hidden}
+#intro{min-height:0;overflow:auto;justify-content:safe center;padding-block:clamp(12px,3vh,48px);gap:clamp(7px,1.7vh,16px)}
+#intro>*{flex-shrink:0}
+h1{font-size:clamp(40px,min(7vw,12vh),100px)}
+.hi{font-size:clamp(18px,min(2.4vw,3.4vh),28px)}
+#intro p:not(.hi){font-size:clamp(13px,2vh,16px);line-height:1.55}
+.sticks svg{width:clamp(28px,4.6vh,42px);height:clamp(28px,4.6vh,42px)}
+.cta{padding:clamp(7px,1.4vh,12px) 28px}
+#stage{min-height:0}
+@media (min-width:821px) and (max-height:560px){.sticks,#intro p:not(.hi)+p:not(.hi){display:none}}
+@media (max-width:820px){
+main{display:flex;height:100%;min-height:0}
+#intro{flex:none;overflow:visible;padding:12px 18px 2px;gap:6px}
+.lab,.sticks,#intro p:not(.hi){display:none}
+#intro p.hi{margin:0 0 -8px}
+#intro p:not(.hi):first-of-type{display:none}
+h1{font-size:clamp(34px,7vh,54px)}
+.cta{padding:7px 22px;margin-bottom:5px}
+#stage{flex:1;height:auto;min-height:0;margin:6px 12px 12px}
+}
+@media (max-height:500px) and (max-width:820px){.hi,.mail{display:none}h1{font-size:30px}}
+.it ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;line-height:1.55}.it li{margin-bottom:4px}
+</style></head>
+<body><main>
+<section id="intro">
+<span class="lab">SELAMAT DATANG DI DUNIA KECILKU</span>
+<p class="hi">Hai, aku</p>
+<h1>Kelly Wong</h1>
+<div class="sticks"><svg viewBox="0 0 40 40" fill="none" stroke="#7a5a45" stroke-width="2.5" stroke-linejoin="round"><path d="M20 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffe08a"/></svg><svg viewBox="0 0 40 40" fill="none" stroke="#7a5a45" stroke-width="2.5" stroke-linejoin="round"><path d="M20 35C6 25 4 14 11 9c5-3 8 0 9 3 1-3 4-6 9-3 7 5 5 16-9 26z" fill="#f4b6c2"/></svg><svg viewBox="0 0 40 40" fill="none" stroke="#7a5a45" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="9" width="30" height="24" rx="4" fill="#cdbdf0"/><path d="M20 9v24M10 16h6M24 16h6"/></svg></div>
+<p>Mahasiswa Teknologi Informasi USU dengan keahlian riset pengguna, analisis kebutuhan bisnis, dan perancangan sistem, serta minat besar pada Product Management.</p>
+<p>Perjalananku kuubah jadi sirkuit mungil. Setir kartnya, singgah di tiap pos, dan kenali aku pelan-pelan.</p>
+<button class="cta" id="go">AYO JELAJAHI!</button>
+<a class="mail" href="mailto:k3llywg@gmail.com">k3llywg@gmail.com</a>
+</section>
+<section id="stage">
+<svg class="cloud" viewBox="0 0 120 50" style="top:8%"><path d="M20 44a14 14 0 0 1 4-27 20 20 0 0 1 38-4 16 16 0 0 1 30 8 12 12 0 0 1 8 23z"/></svg>
+<svg class="cloud" viewBox="0 0 120 50"><path d="M20 44a14 14 0 0 1 4-27 20 20 0 0 1 38-4 16 16 0 0 1 30 8 12 12 0 0 1 8 23z"/></svg>
+<svg class="cloud" viewBox="0 0 120 50"><path d="M20 44a14 14 0 0 1 4-27 20 20 0 0 1 38-4 16 16 0 0 1 30 8 12 12 0 0 1 8 23z"/></svg>
+<svg id="world" focusable="false" viewBox="60 90 700 602" aria-label="Pulau balap mungil"><defs><pattern id="chk" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><rect width="7" height="7" fill="#7a5a45"/><rect x="7" y="7" width="7" height="7" fill="#7a5a45"/></pattern></defs>
+<ellipse id="shd" cx="410" cy="672" rx="150" ry="14" fill="#e8c9a8" opacity=".7"/>
+<path id="road" fill="none"/>
+<g id="isle" stroke="#7a5a45" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></g></svg>
+<div id="dest"></div><div id="tip"></div><nav id="dock" aria-label="Pos perjalanan"></nav>
+</section>
+<aside id="panel" aria-live="polite"><button id="close" aria-label="Kembali ke pulau">×</button><header><h2></h2><p></p></header><div id="body"></div></aside>
+</main>
+<script>
+const P=a=>a.map(x=>`<span>${x}</span>`).join('');
+const I=(t,s,d,l)=>`<div class="it"><h4>${t}</h4>${s?`<small>${s}</small>`:''}<p>${d}</p>${l?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`;
+const NB=[
+{t:"Tentang Aku",s:"Kenalan dulu sama aku",c:"#f4b6c2",d:"Kenalan dulu sama aku!",h:
+`<p style="line-height:1.65;margin-top:0">Mahasiswa Teknologi Informasi dengan keahlian dalam riset pengguna, analisis kebutuhan bisnis, dan perancangan sistem. Berpengalaman menerjemahkan kebutuhan pengguna dan bisnis menjadi solusi produk yang praktis lewat proyek akademik dan kolaborasi lintas fungsi. Mampu mengubah temuan riset menjadi keputusan desain yang dapat ditindaklanjuti dan menyusun alur kerja sistem yang terstruktur, dengan minat besar pada Product Management dan pengembangan produk berbasis data.</p>`},
+{t:"Pendidikan",s:"Pendidikan dan IPK",c:"#ffe08a",d:"Tempat aku belajar dan tumbuh.",h:
+`<p class="big">3,98</p><p style="margin:4px 0 16px;font-weight:700">IPK dari skala 4,00</p>`+
+I("Universitas Sumatera Utara","Agustus 2024 sampai 2028 (target)","S1 Teknologi Informasi, Fakultas Ilmu Komputer dan Teknologi Informasi.")},
+{t:"Pengalaman",s:"Organisasi dan kepanitiaan",c:"#ffbf94",d:"Organisasi dan kepanitiaan yang pernah kujalani.",h:
+I("HIMATIF USU","Anggota Research and Development, Agustus 2025 sampai Juni 2026","",["Mengelola pengumuman dan pembaruan informasi di server Discord resmi organisasi, menjaga komunikasi dengan komunitas 527 anggota untuk kegiatan organisasi, acara sosial, dan topik seputar IT.","Ikut memproduksi video tutorial coding di kanal YouTube HIMATIF USU yang mendapat 94 views."])+
+I("Workshop ODYSSYC IT 2026","Anggota Desain, Maret sampai September 2026","",["Mendesain flyer informasi untuk mahasiswa baru Teknologi Informasi yang memuat kontak penting dan panduan setelah diterima.","Ikut mengembangkan identitas visual lewat proses desain logo untuk seleksi internal workshop."])+
+I("USU Youth Expo 2025, INNOFRAME","Anggota Desain, September sampai Oktober 2025","",["Mendesain stand-up banner yang menampilkan pembicara tamu dan informasi seminar untuk tema hari kedua acara.","Membuat kartu panduan MC (master of ceremonies) yang selaras dengan identitas visual acara."])},
+{t:"Pencapaian",s:"Sertifikasi dan pencapaian",c:"#b5d6a7",d:"Piala dan sertifikat kecil yang kukumpulkan!",h:
+`<p class="big">281/300</p>`+I("HSK 5","Bahasa Mandarin","Skor 281 dari 300.")+I("HSKK Advanced","Kemampuan berbicara Mandarin","Skor 87 dari 100.")+I("TOEFL ITP","Bahasa Inggris","Skor 537.")+
+`<p class="gl">Pencapaian</p>`+I("Top 10 Finalist, UI/UX IT Fest 2026","Oktober 2026","Diselenggarakan HIMATI Universitas Ngudi Waluyo.")+I("Outstanding Performance, Chinese Speech Competition PIA FEST 5.0 2026","Mei 2026","Diselenggarakan BEM STBA-PIA.")},
+{t:"Proyek",s:"Yang pernah kubangun dan peranku",c:"#cdbdf0",d:"Hal-hal yang kubangun bersama tim.",h:
+I("Salon Muslimah Dina Website","Proyek kuliah, Database dan Backend Developer, 2026","Bekerja sama dengan bisnis salon lokal di dua cabang untuk mengembangkan sistem booking dan manajemen yang mengatasi proses booking manual dan catatan bisnis yang tersebar.",["Berdiskusi dengan pemilik salon tentang tantangan bisnis dan menerjemahkan kebutuhan operasional menjadi kebutuhan sistem.","Merancang database untuk mendukung booking dan manajemen bisnis di dua cabang.","Merancang alur kerja staf agar informasi booking dan pembaruan layanan lebih mudah diakses."])+
+I("Academic User Research Project","Proyek kuliah, User Research dan Analysis, 2026","Melakukan riset pengguna akademik untuk menggali kebutuhan, pengalaman, dan potensi masalah pengguna sasaran.",["Melakukan wawancara pengguna untuk mengidentifikasi kebutuhan, ekspektasi, dan pain point.","Mengubah temuan riset menjadi empathy map dan user persona untuk memandu keputusan desain."])+
+I("Interprovincial Bus Ticket Booking System","Proyek kuliah, System Analysis dan Design, 2026","Bekerja sama merancang blueprint sistem untuk platform pemesanan tiket bus antarkota, mencakup interaksi pengguna, alur operasional, dan struktur database.",["Merancang DFD untuk tampilan detail bus dan peta kursi, termasuk alur proses Level 1 dan Level 2.","Merancang entitas transaksi dan biaya pada ERD sistem.","Berkontribusi pada strategi desain sistem dengan empat peran pengguna: pelanggan, admin perusahaan, petugas tiket, dan pemilik."])+
+I("EcoMarket Website","Proyek kuliah, Database Team, 2025","Berkontribusi pada pengembangan marketplace digital berkelanjutan yang menghubungkan pengguna dengan produk bekas dan daur ulang, sekaligus menyediakan konten edukasi lingkungan.",["Merancang struktur database dan mengelola data produk untuk marketplace berkelanjutan.","Bekerja dengan tim backend dan frontend untuk mengintegrasikan dan menampilkan informasi produk."])+
+I("Marsmind, NASA Space App Challenge 2026","Proyek lomba, 2026","Berkolaborasi dengan tim enam orang dalam hackathon internasional 48 jam untuk mengembangkan simulasi eksplorasi Mars semi-otonom dengan tiga agen rover khusus: eksplorasi medan, pengumpulan sampel, dan investigasi ilmiah.",["Berkolaborasi dalam tim enam orang selama hackathon internasional 48 jam untuk mengembangkan simulasi eksplorasi Mars.","Menggunakan dataset geospasial NASA dan Claude AI untuk mendukung pembuatan medan 3D, serta merancang misi eksplorasi."])+
+I("Millsap Farms Website","Proyek kuliah, UI/UX Designer, 2025","Mendesain pengalaman situs untuk peternakan keluarga organik seluas 20 acre dan komunitas edukasi di Springfield, Missouri.",["Merancang antarmuka situs yang berpusat pada pengguna dan menata informasi tentang acara peternakan dan program edukasi."])},
+{t:"Skill",s:"Soft skill dan technical skill",c:"#9ad3cc",d:"Isi kotak perkakasku.",h:
+`<p class="gl" style="margin-top:0">Product dan user research</p><div class="pills">${P(["User Interviews","User Flow","Use Case Analysis","Empathy Mapping","User Personas","Business Requirements Analysis"])}</div>`+
+`<p class="gl">Technical</p><div class="pills">${P(["PHP/Laravel (Intermediate)","Database Design dan Normalization","C++ (Beginner)"])}</div>`+
+`<p class="gl">Desain</p><div class="pills">${P(["Figma","Canva","UI/UX Design","Information Architecture","Visual Information Design"])}</div>`+
+`<p class="gl">Soft skill</p><div class="pills">${P(["Kolaborasi lintas fungsi","Komunikasi","Problem-solving","Ketelitian","Penataan informasi"])}</div>`+
+`<p class="gl">Bahasa</p><div class="pills">${P(["Indonesian (Native)","English (Intermediate)","Chinese"])}</div>`}];
+const $=s=>document.querySelector(s),panel=$('#panel'),road=$('#road'),isle=$('#isle'),tip=$('#tip'),stage=$('#stage');
+const cx=410,cy=312,rx=320,ry=200;
+const sm=P=>{const n=P.length;let d=`M${P[0]}`;for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];d+=`C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c}`}return d+'Z'};
+const blob=k=>Array.from({length:26},(_,i)=>{const a=i/26*6.283,r=k*(1+.035*Math.sin(3*a+1)+.025*Math.cos(5*a));return[cx+rx*r*Math.cos(a),cy+ry*r*Math.sin(a)]});
+const D=sm([[150,320],[190,225],[285,170],[380,205],[455,160],[565,165],[650,235],[665,325],[600,395],[515,370],[455,415],[365,455],[265,445],[190,400]]);
+road.setAttribute('d',D);const L=road.getTotalLength(),SM=[];for(let s=0;s<L;s+=10)SM.push(road.getPointAtLength(s));
+const at=s=>road.getPointAtLength(((s%L)+L)%L),dm=(a,b)=>Math.hypot(a[0]-b.x,a[1]-b.y),inIsle=(x,y,k)=>((x-cx)/(rx*k))**2+((y-cy)/(ry*k))**2<1;
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const BL=[
+c=>`<rect x="-22" y="-28" width="44" height="28" rx="5" fill="#fff4dc"/><path d="M-30 -26L0 -52L30 -26Z" fill="${c}"/><rect x="-6" y="-17" width="12" height="17" rx="6" fill="#c98e6b"/><rect x="-18" y="-23" width="9" height="9" rx="2" fill="#cfeaea"/><rect x="11" y="-50" width="8" height="14" fill="#e8c9a8"/>`,
+c=>`<rect x="-26" y="-26" width="52" height="26" rx="3" fill="#fff4dc"/><path d="M-32 -26L0 -48L32 -26Z" fill="${c}"/><circle cy="-31" r="5" fill="#fff"/><rect x="-5" y="-14" width="10" height="14" rx="2" fill="#c98e6b"/><path d="M0 -48v-14l12 5-12 5" fill="#f4b6c2"/>`,
+c=>`<rect x="-24" y="-22" width="48" height="22" fill="#fff4dc"/>${[0,1,2,3].map(k=>`<path d="M${-30+15*k} -22L${-24+12*k} -40H${-12+12*k}L${-15+15*k} -22Z" fill="${k%2?'#fff':c}"/>`).join('')}<rect x="-18" y="-12" width="36" height="12" rx="3" fill="#e8c9a8"/>`,
+c=>`<rect x="-30" y="-14" width="20" height="14" fill="#fff4dc"/><rect x="-10" y="-26" width="20" height="26" fill="${c}"/><rect x="10" y="-10" width="20" height="10" fill="#fff4dc"/><path d="M0 -50l4 8 9 1-6.5 6 2 9-8.5-4.5-8.5 4.5 2-9-6.5-6 9-1z" fill="#ffe08a"/>`,
+c=>`<rect x="-24" y="-26" width="48" height="26" rx="4" fill="#fff4dc"/><path d="M-28 -26L-20 -42H20L28 -26Z" fill="${c}"/><rect x="-14" y="-20" width="14" height="10" rx="2" fill="#cfeaea"/><rect x="6" y="-16" width="10" height="16" rx="2" fill="#c98e6b"/><circle cy="-52" r="8" fill="#ffe08a" stroke-dasharray="3 3" stroke-width="5"/><circle cy="-52" r="6" fill="#ffe08a"/>`,
+c=>`<path d="M-14 0L-9 -40H9L14 0Z" fill="#fff4dc"/><path d="M-12 -12H12L10.4 -24H-10.4Z" fill="${c}"/><rect x="-11" y="-48" width="22" height="9" rx="2" fill="#ffe08a"/><path d="M-13 -48L0 -62L13 -48Z" fill="${c}"/>`];
+const cps=[],things=[];
+NB.forEach((n,i)=>{const s=L*[.07,.23,.39,.55,.72,.88][i],p=at(s),q=at(s+2),tx=q.x-p.x,ty=q.y-p.y,l=Math.hypot(tx,ty),nx=-ty/l,ny=tx/l;
+let best=null;[1,-1].forEach(sg=>{const x=p.x+nx*62*sg,y=p.y+ny*62*sg;let m=1e9;SM.forEach(a=>m=Math.min(m,Math.hypot(x-a.x,y-a.y)));cps.forEach(o=>m=Math.min(m,Math.hypot(x-o.x,y-o.y)));if(!inIsle(x,y,.88))m-=100;if(!best||m>best.m)best={x,y,m}});
+cps.push({s,px:p.x,py:p.y,x:best.x,y:best.y});
+things.push([best.y,`<g class="cp" data-i="${i}" tabindex="0" role="button" aria-label="${n.t}: ${n.d}" transform="translate(${best.x} ${best.y})"><ellipse cy="2" rx="34" ry="8" fill="#9fbd86" opacity=".6" stroke="none"/><ellipse class="halo" cy="-2" rx="42" ry="13"/><g class="bld">${BL[i](n.c)}</g><g class="sign"><path d="M34 0V-60"/><circle cx="34" cy="-62" r="12" fill="${n.c}"/><text x="34" y="-57.5" text-anchor="middle" font-size="13" font-weight="800" fill="#5b4033" stroke="none" font-family="Baloo 2,Nunito">${i+1}</text></g><rect x="-40" y="-76" width="88" height="86" fill="transparent" stroke="none"/></g>`])});
+let pond=null;for(let gx=120;gx<700;gx+=20)for(let gy=150;gy<490;gy+=20){if(!inIsle(gx,gy,.8))continue;let m=1e9;SM.forEach(a=>m=Math.min(m,Math.hypot(gx-a.x,gy-a.y)));cps.forEach(o=>m=Math.min(m,Math.hypot(gx-o.x,gy-o.y)-30));if(!pond||m>pond.m)pond={x:gx,y:gy,m}}
+const obs=cps.map(o=>[o.x,o.y,48]);let pondM='';
+if(pond.m>56){const r=Math.min(58,pond.m-26);obs.push([pond.x,pond.y,r+10]);pondM=`<ellipse cx="${pond.x}" cy="${pond.y}" rx="${r}" ry="${r*.62}" fill="#a9d9d6"/><ellipse cx="${pond.x-r*.2}" cy="${pond.y-r*.12}" rx="${r*.45}" ry="${r*.2}" fill="#c9ece9" stroke="none"/><g transform="translate(${pond.x+r*.1} ${pond.y+3})"><g class="duck"><circle r="7" fill="#ffe08a"/><circle cx="-4" cy="-8" r="5" fill="#ffe08a"/><path d="M-8 -8l-5 2 5 1" fill="#ffb05c"/><circle cx="-5" cy="-9" r=".9" fill="#5b4033" stroke="none"/></g></g>`}
+const FC=['#f4b6c2','#ffe08a','#fff','#cdbdf0'];
+const DC=[(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="15" ry="10" fill="#9cc58a"/><ellipse cx="-5" cy="-3" rx="5" ry="3" fill="#b5d6a7" stroke="none"/></g>`,
+(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0v-9"/>${[0,1,2,3,4].map(k=>`<circle cx="${(Math.cos(k*1.257)*4).toFixed(1)}" cy="${(-11+Math.sin(k*1.257)*4).toFixed(1)}" r="3" fill="${c}" stroke-width="1.4"/>`).join('')}<circle cy="-11" r="2" fill="#ffd36e" stroke-width="1"/></g>`,
+(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="4.5" fill="#ece0cf"/>`,
+(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-3" y="-8" width="6" height="8" rx="2" fill="#fff4dc"/><path d="M-10 -8a10 8 0 0 1 20 0z" fill="#f4b6c2"/><circle cx="-3" cy="-11" r="1.5" fill="#fff" stroke="none"/><circle cx="4" cy="-12" r="1.5" fill="#fff" stroke="none"/></g>`];
+for(let t=0,n=0;t<600&&n<34;t++){const x=120+rnd()*580,y=140+rnd()*360;if(!inIsle(x,y,.88))continue;let ok=true;SM.forEach(a=>{if(Math.hypot(x-a.x,y-a.y)<34)ok=false});obs.forEach(o=>{if(Math.hypot(x-o[0],y-o[1])<o[2])ok=false});if(!ok)continue;obs.push([x,y,20]);n++;const k=rnd();things.push([y,DC[k<.4?1:k<.62?0:k<.82?2:3](x.toFixed(0),y.toFixed(0),FC[(rnd()*4)|0])])}
+things.sort((a,b)=>a[0]-b[0]);
+const p0=at(0),q0=at(2),tl=Math.hypot(q0.x-p0.x,q0.y-p0.y),sx=-(q0.y-p0.y)/tl*28,sy=(q0.x-p0.x)/tl*28,A=[p0.x+sx,p0.y+sy-36],Bp=[p0.x-sx,p0.y-sy-36];
+const start=`<path d="M${p0.x+sx} ${p0.y+sy}V${A[1]}M${p0.x-sx} ${p0.y-sy}V${Bp[1]}"/><path d="M${A} L${Bp} V${Bp[1]+14} H${A[0]}V${A[1]+14}Z" fill="url(#chk)"/>`;
+const CAR=`<g id="car"><g transform="scale(1.15)"><g id="carIn"><ellipse cy="4" rx="22" ry="10" fill="#7a5a45" opacity=".18" stroke="none"/><rect x="-14" y="-15" width="9" height="5" rx="2" fill="#5b4033"/><rect x="7" y="-15" width="9" height="5" rx="2" fill="#5b4033"/><rect x="-14" y="10" width="9" height="5" rx="2" fill="#5b4033"/><rect x="7" y="10" width="9" height="5" rx="2" fill="#5b4033"/><rect x="-23" y="-10" width="4" height="20" rx="2" fill="#ffd36e"/><rect x="-20" y="-11" width="40" height="22" rx="9" fill="#f9c7a3"/><path d="M7 -9H14Q17 0 14 9H7Z" fill="#cfeaea"/><circle cx="19" cy="-6" r="2.4" fill="#fff0a8"/><circle cx="19" cy="6" r="2.4" fill="#fff0a8"/><circle cx="-10" r="4" fill="#b9a3e3"/><circle cx="-3" r="7.5" fill="#b9a3e3"/><ellipse cx="1.5" rx="4.6" ry="5.6" fill="#ffd9b8" stroke="none"/><circle cx="3" cy="-2" r=".9" fill="#5b4033" stroke="none"/><circle cx="3" cy="2" r=".9" fill="#5b4033" stroke="none"/></g></g></g>`;
+isle.innerHTML=`<path d="M90 322C110 442 280 502 340 562Q380 604 410 612Q440 604 480 552C540 502 710 442 730 322Z" fill="#d9a981"/><path d="M130 400C230 440 330 430 410 452C490 430 590 440 690 400M210 480C300 505 360 495 410 520C460 495 520 505 610 480" fill="none" stroke="#c28a63"/><ellipse cx="350" cy="640" rx="13" ry="8" fill="#d9a981"/><ellipse cx="480" cy="636" rx="9" ry="6" fill="#d9a981"/><path d="${sm(blob(1.045))}" fill="#fff1d0"/><path d="${sm(blob(1))}" fill="#cfe3b3"/><path d="${sm(blob(.93))}" fill="#c3dba5" stroke="none"/>${pondM}<path d="${D}" fill="none" stroke-width="46"/><path d="${D}" fill="none" stroke="#f0dcc4" stroke-width="38"/><path d="${D}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" opacity=".9"/>${cps.map((o,i)=>`<circle class="ring" data-i="${i}" cx="${o.px}" cy="${o.py}" r="23" fill="${NB[i].c}" fill-opacity=".6" stroke-dasharray="5 5"/>`).join('')}${start}${things.map(t=>t[1]).join('')}${CAR}<g id="fx"></g>`;
+const car=$('#car'),carIn=$('#carIn'),fx=$('#fx'),cpEl=[...isle.querySelectorAll('.cp')].sort((a,b)=>a.dataset.i-b.dataset.i),ringEl=[...isle.querySelectorAll('.ring')];
+const add=h=>{fx.insertAdjacentHTML('beforeend',h);return fx.lastElementChild};
+NB.forEach((n,i)=>{const b=document.createElement('button');b.style.setProperty('--bc',n.c);b.innerHTML=`<i>${i+1}</i>${n.t}`;b.onclick=()=>go(i);$('#dock').appendChild(b)});
+const dockB=[...document.querySelectorAll('#dock button')];
+let cs=0,vel=0,tgt=null,tI=-1,sel=-1,ang=0,last=0,pu=0,timer=0;
+const PC=['#f4b6c2','#ffe08a','#cdbdf0','#9ad3cc','#ffbf94','#b5d6a7'];
+function burst(x,y,c){for(let k=0;k<16;k++){const e=add(`<circle class="fxp" cx="${x}" cy="${y}" r="${2.5+rnd()*3}" fill="${PC[k%6]}" stroke-width="1.4"/>`),a=k/16*6.283+rnd(),r=30+rnd()*34;e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r-14}px) scale(.3)`,opacity:0}],{duration:950,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>e.remove()}
+const w=add(`<g transform="translate(${x} ${y-34})"><g class="fxp"><rect x="-32" y="-15" width="64" height="24" rx="12" fill="#fffaf0"/><text y="2" text-anchor="middle" font-size="14" font-weight="800" fill="#5b4033" stroke="none" font-family="Baloo 2,Nunito">Sampai!</text></g></g>`),b=w.firstElementChild;b.animate([{opacity:0,transform:'translateY(8px) scale(.6)'},{opacity:1,transform:'translateY(-6px) scale(1.05)',offset:.3},{opacity:1,transform:'translateY(-10px)',offset:.8},{opacity:0,transform:'translateY(-16px)'}],{duration:1300}).onfinish=()=>w.remove()}
+function setSel(i){sel=i;cpEl.forEach((e,k)=>e.classList.toggle('sel',k===i));ringEl.forEach((e,k)=>e.classList.toggle('sel',k===i));dockB.forEach((e,k)=>e.classList.toggle('on',k===i))}
+function go(i){clearTimeout(timer);if(panel.classList.contains('show'))panel.classList.remove('show');setSel(i);tI=i;tgt=cps[i].s;const d=$('#dest');d.textContent=`Menuju ${i+1}: ${NB[i].t}`;d.classList.add('show');hideTip()}
+function arrive(i){tI=-1;$('#dest').classList.remove('show');const o=cps[i];burst(o.px,o.py,NB[i].c);carIn.animate([{transform:'scale(1,1)'},{transform:'scale(1.25,.8)'},{transform:'scale(.9,1.2)'},{transform:'scale(1,1)'}],{duration:600,easing:'ease-out'});timer=setTimeout(()=>openP(i),950)}
+function openP(i){const n=NB[i];panel.style.setProperty('--bc',n.c);panel.querySelector('h2').textContent=n.t;panel.querySelector('header p').textContent=n.s;$('#body').innerHTML=n.h;panel.scrollTop=0;panel.classList.add('show');$('#close').focus({preventScroll:true})}
+function closeP(){if(!panel.classList.contains('show'))return;panel.classList.remove('show');const i=sel;setSel(-1);if(i>=0){cpEl[i].focus({preventScroll:true});hideTip()}}
+$('#close').onclick=closeP;$('#go').onclick=()=>go(sel>=0&&sel<5?sel+1:0);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+function showTip(i){const n=NB[i],r=cpEl[i].querySelector('.bld').getBoundingClientRect(),s=stage.getBoundingClientRect();tip.innerHTML=`<b><i style="background:${n.c}">0${i+1}</i>${n.t}</b><p>${n.d}</p><small>Klik untuk menyetir ke sini</small>`;tip.style.left=Math.max(115,Math.min(s.width-115,r.left+r.width/2-s.left))+'px';tip.style.top=Math.max(120,r.top-s.top-8)+'px';tip.classList.add('show')}
+function hideTip(){tip.classList.remove('show')}
+const idx=e=>{const t=e.target.closest('.cp,.ring');return t?+t.dataset.i:-1};
+isle.addEventListener('pointerover',e=>{const i=idx(e);if(i>=0)showTip(i)});isle.addEventListener('pointerout',e=>{const i=idx(e),to=e.relatedTarget&&e.relatedTarget.closest('.cp,.ring');if(i>=0&&!(to&&+to.dataset.i===i))hideTip()});
+isle.addEventListener('mousedown',e=>e.preventDefault());
+isle.addEventListener('click',e=>{const i=idx(e);if(i>=0)go(i)});
+isle.addEventListener('focusin',e=>{const i=idx(e);if(i>=0)showTip(i)});isle.addEventListener('focusout',hideTip);
+isle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const i=idx(e);if(i>=0){e.preventDefault();go(i)}}});
+function place(dt=1){const p=at(cs),q=at(cs+(vel<-1?-3:3));let a=Math.atan2(q.y-p.y,q.x-p.x);if(vel<-1)a=Math.atan2(p.y-q.y,p.x-q.x);let d=a-ang;d=Math.atan2(Math.sin(d),Math.cos(d));ang+=d*(1-Math.exp(-18*dt));car.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${ang*57.3})`);return[p,a]}
+function tick(t){requestAnimationFrame(tick);const dt=Math.min((t-last)/1000,.05);last=t;
+if(tI>=0){let rem=((tgt-cs)%L+L)%L;if(rem>L/2)rem-=L;const vd=Math.sign(rem)*Math.min(300,Math.sqrt(2*420*Math.abs(rem)));vel+=Math.max(-520*dt,Math.min(520*dt,vd-vel));cs+=vel*dt;if(Math.abs(rem)<1.5&&Math.abs(vel)<14){cs=tgt;vel=0;arrive(tI)}}
+else vel*=Math.exp(-13*dt);
+cs=((cs%L)+L)%L;const[p]=place(dt);pu+=dt;
+if(Math.abs(vel)>40&&pu>.045){pu=0;const dir=vel>0?-1:1,e=add(`<circle class="fxp" cx="${p.x+Math.cos(ang)*-20*(vel>0?1:-1)}" cy="${p.y+Math.sin(ang)*-20*(vel>0?1:-1)}" r="4" fill="#fffaf0" stroke="none"/>`);e.animate([{transform:'scale(.6)',opacity:.85},{transform:'scale(1.7)',opacity:0}],{duration:550,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove()}}
+cs=0;place();requestAnimationFrame(tick);
+</script></body></html>
